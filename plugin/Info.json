@@ -1,0 +1,10 @@
+{
+  "Id": "RTNarrator",
+  "DisplayName": "Narrator - live AI voice for unvoiced lines",
+  "Author": "hamza-sahin",
+  "Version": "1.0.0",
+  "ManagerVersion": "0.25.0",
+  "AssemblyName": "RTNarrator.dll",
+  "EntryMethod": "RTNarrator.Main.Load",
+  "HomePage": "https://github.com/hamza-sahin/rogue-trader-voiceover-mod"
+}

@@ -1,0 +1,24 @@
+# made on each PC: Python, models, line list (game text), logs, samples
+/.venv/
+/.python/
+/.cache/
+/models/
+/data/
+/mod/
+/dist/
+__pycache__/
+bin/
+obj/
+
+# never commit recordings
+/voices/*
+!/voices/README.txt
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.onnx

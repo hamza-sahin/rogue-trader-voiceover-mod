@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Rogue Trader runs Unity's Mono with the .NET 4.x profile; net481 matches what other
+         RT mods (SpeechMod) target, so the compiler cannot bind APIs the game lacks. -->
+    <TargetFramework>net481</TargetFramework>
+    <AssemblyName>RTNarrator</AssemblyName>
+    <RootNamespace>RTNarrator</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <Version>1.0.0</Version>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=/plugin</PathMap>
+    <!-- Another place? Set the environment variable RTGame to the game's folder before building. -->
+    <RTGame Condition="'$(RTGame)' == ''">$(MSBuildProgramFiles32)\Steam\steamapps\common\Warhammer 40,000 Rogue Trader</RTGame>
+    <RTManaged>$(RTGame)\WH40KRT_Data\Managed</RTManaged>
+    <UMMDir Condition="'$(UMMDir)' == ''">$(USERPROFILE)\AppData\LocalLow\Owlcat Games\Warhammer 40000 Rogue Trader\UnityModManager</UMMDir>
+    <ModInstallDir>$(UMMDir)\RTNarrator</ModInstallDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="$(RTManaged)\Code.dll" Private="false" />
+    <Reference Include="$(RTManaged)\RogueTrader.GameCore.dll" Private="false" />
+    <Reference Include="$(RTManaged)\LocalizationShared.dll" Private="false" />
+    <Reference Include="$(RTManaged)\0Harmony.dll" Private="false" />
+    <Reference Include="$(RTManaged)\AK.Wwise.Unity.API*.dll" Private="false" />
+    <Reference Include="$(RTManaged)\Newtonsoft.Json.dll" Private="false" />
+    <Reference Include="$(RTManaged)\UniRx.dll" Private="false" />
+    <Reference Include="$(UMMDir)\UnityModManager.dll" Private="false" />
+    <Reference Include="$(RTManaged)\Kingmaker*.dll" Private="false" />
+    <Reference Include="$(RTManaged)\Owlcat*.dll" Private="false" />
+    <Reference Include="$(RTManaged)\UnityEngine.dll" Private="false" />
+    <Reference Include="$(RTManaged)\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="$(RTManaged)\UnityEngine.IMGUIModule.dll" Private="false" />
+    <Reference Include="$(RTManaged)\UnityEngine.TextRenderingModule.dll" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Info.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- -p:Install=true copies the mod into the game's mod folder (close the game first); setup.cmd must have run once. -->
+  <Target Name="InstallMod" AfterTargets="Build" Condition="'$(Install)' == 'true'">
+    <MakeDir Directories="$(ModInstallDir)" />
+    <Copy SourceFiles="$(OutDir)RTNarrator.dll;$(OutDir)Info.json" DestinationFolder="$(ModInstallDir)" />
+    <Message Importance="high" Text="Installed to $(ModInstallDir)" />
+  </Target>
+
+</Project>
